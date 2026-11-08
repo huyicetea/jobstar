@@ -57,6 +57,10 @@ Shared technical spec for all services. Update here first, then code. Frontend A
 ## 7. Deployment
 
 - `docker-compose.yml` at repo root: Postgres (5 DBs), Redis, Kafka (KRaft), MinIO, Qdrant, services.
-- Each service has a `Dockerfile` and exposes `/actuator/health`.
+- Infra starts with `docker compose up -d`; services sit behind profile `services`: `docker compose --profile services up -d --build`.
+- Kafka: containers use `kafka:19092`, host tools use `localhost:9092`.
+- MinIO image is `cgr.dev/chainguard/minio` (Docker Hub and Quay no longer serve it); it has no healthcheck.
+- `auth-service` mounts `secrets/jwt_private.pem` (git-ignored; generate with `openssl genpkey -algorithm RSA`).
+- Each service has a `Dockerfile` (context `backend/`, copies all of `services/` because the parent pom lists every module) and exposes `/actuator/health`.
 - `ai-service` lives at repo root `ai-service/` (outside `backend/`); backend only calls its REST API and Kafka topics.
 - CI (GitHub Actions): build, test, image build on every PR.
