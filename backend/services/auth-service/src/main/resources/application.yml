@@ -16,6 +16,10 @@ spring:
     enabled: true
     locations: classpath:db/migration
 
+jwt:
+  private-key-path: ${JWT_PRIVATE_KEY_PATH}
+  access-ttl: PT15M
+
 management:
   endpoints:
     web:
