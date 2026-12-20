@@ -8,6 +8,9 @@ spring:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/auth_db}
     username: ${DB_USER:jobstar}
     password: ${DB_PASSWORD:jobstar}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
   jpa:
     open-in-view: false
     hibernate:
@@ -19,6 +22,7 @@ spring:
 jwt:
   private-key-path: ${JWT_PRIVATE_KEY_PATH}
   access-ttl: PT15M
+  refresh-ttl: P7D
 
 management:
   endpoints:
