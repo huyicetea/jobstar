@@ -143,7 +143,7 @@ FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /build
 COPY pom.xml .
 COPY common-lib common-lib
-COPY services/<service> services/<service>
+COPY services services
 RUN mvn -q -pl services/<service> -am package -DskipTests
 
 FROM eclipse-temurin:21-jre
